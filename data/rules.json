@@ -1,0 +1,20 @@
+{
+  "rules": [
+    {
+      "id": "sample-1",
+      "enabled": true,
+      "entityType": "deal",
+      "when": {
+        "fieldCode": "UF_CRM_SAMPLE_A",
+        "operator": "eq",
+        "value": "X"
+      },
+      "then": {
+        "action": "show",
+        "fieldCode": "UF_CRM_SAMPLE_B"
+      },
+      "createdAt": "2026-03-25T00:00:00.000Z",
+      "updatedAt": "2026-03-25T00:00:00.000Z"
+    }
+  ]
+}
