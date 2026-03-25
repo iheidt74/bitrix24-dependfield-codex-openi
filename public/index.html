@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="de">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Dependent Fields Admin</title>
+    <style>
+      body { font-family: Arial, sans-serif; margin: 24px; }
+      form { display: grid; gap: 8px; max-width: 700px; }
+      input, select, button { padding: 8px; }
+      .rule { border: 1px solid #ddd; padding: 12px; margin: 10px 0; border-radius: 8px; }
+      .muted { color: #666; }
+    </style>
+  </head>
+  <body>
+    <h1>Dependent Fields – Regelverwaltung</h1>
+    <p class="muted">Für Lead, Deal, Kontakt, Unternehmen und Smart Process (dynamic_XX).</p>
+
+    <form id="rule-form">
+      <label>Entity Type
+        <select id="entityType" required>
+          <option value="lead">Lead</option>
+          <option value="deal">Deal</option>
+          <option value="contact">Kontakt</option>
+          <option value="company">Unternehmen</option>
+          <option value="dynamic_1032">Smart Process Beispiel (dynamic_1032)</option>
+        </select>
+      </label>
+
+      <label>Wenn Feldcode
+        <input id="whenField" required placeholder="UF_CRM_123" />
+      </label>
+
+      <label>Operator
+        <select id="operator">
+          <option value="eq">Gleich</option>
+          <option value="includes">Enthält (Mehrfachliste)</option>
+        </select>
+      </label>
+
+      <label>Wenn Wert
+        <input id="whenValue" required placeholder="X" />
+      </label>
+
+      <label>Dann Aktion
+        <select id="thenAction" required>
+          <option value="show">Feld anzeigen</option>
+          <option value="hide">Feld ausblenden</option>
+          <option value="set_required">Pflichtfeld setzen</option>
+        </select>
+      </label>
+
+      <label>Ziel Feldcode
+        <input id="thenField" required placeholder="UF_CRM_456" />
+      </label>
+
+      <button type="submit">Regel speichern</button>
+    </form>
+
+    <h2>Bestehende Regeln</h2>
+    <div id="rules"></div>
+
+    <script src="/app.js"></script>
+  </body>
+</html>
